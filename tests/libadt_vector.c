@@ -91,16 +91,16 @@ void test_append_n(void)
 	assert(*(int*)index(result, 6) == 3);
 	assert(*(int*)index(result, 7) == 4);
 
-	free_vector(a);
+	free_vector(result);
 }
 
 void test_append_macro(void)
 {
-	vector a = init_vector(sizeof(int), 0);
+	vector result = init_vector(sizeof(int), 0);
 
 	int data = 4;
 
-	vector result = append(a, &data);
+	result = append(result, &data);
 
 	assert(result.length == 1);
 	assert(*(int*)index(result, 0) == 4);
@@ -117,16 +117,16 @@ void test_append_macro(void)
 	// capacity is greater than the length
 	assert(result.capacity > result.length);
 
-	free_vector(a);
+	free_vector(result);
 }
 
 void test_append(void)
 {
-	vector a = init_vector(sizeof(int), 0);
+	vector result = init_vector(sizeof(int), 0);
 
 	int data = 4;
 
-	vector result = (append)(a, &data);
+	result = (append)(result, &data);
 
 	assert(result.length == 1);
 	assert(*(int*)index(result, 0) == 4);
@@ -143,66 +143,66 @@ void test_append(void)
 	// capacity is greater than the length
 	assert(result.capacity > result.length);
 
-	free_vector(a);
+	free_vector(result);
 }
 
 void test_vacuum(void)
 {
-	vector a = init_vector(sizeof(int), 10);
+	vector result = init_vector(sizeof(int), 10);
 
-	assert(a.buffer);
-	assert(a.capacity == 10);
+	assert(result.buffer);
+	assert(result.capacity == 10);
 	
 	int data = 4;
-	a = append(a, &data);
+	result = append(result, &data);
 
-	assert(a.length == 1);
+	assert(result.length == 1);
 
-	a = vacuum(a);
+	result = vacuum(result);
 
-	assert(a.buffer);
-	assert(a.capacity == 1);
+	assert(result.buffer);
+	assert(result.capacity == 1);
 
-	free_vector(a);
+	free_vector(result);
 }
 
 void test_truncate(void)
 {
-	vector a = init_vector(sizeof(int), 0);
+	vector result = init_vector(sizeof(int), 0);
 
-	assert(!a.buffer);
+	assert(!result.buffer);
 
-	a = truncate(a, 10);
+	result = truncate(result, 10);
 
-	assert(a.buffer);
-	assert(a.capacity == 10);
+	assert(result.buffer);
+	assert(result.capacity == 10);
 
-	free_vector(a);
+	free_vector(result);
 }
 
 void test_end(void)
 {
-	vector a = init_vector(sizeof(int), 10);
+	vector result = init_vector(sizeof(int), 10);
 
-	assert(a.buffer);
+	assert(result.buffer);
 
 	int data = 4;
-	a = append(append(a, &data), &data);
+	result = append(append(result, &data), &data);
 
-	assert(a.length == 2);
+	assert(result.length == 2);
 
 	int
-		*begin = index(a, 0),
-		*end = vector_end(a);
+		*begin = index(result, 0),
+		*end = vector_end(result);
 
 	assert(end - begin == 2);
 
 	// function version
-	end = (vector_end)(a);
+	end = (vector_end)(result);
 
 	assert(end - begin == 2);
 
-	free_vector(a);
+	free_vector(result);
 }
 
 void test_pop(void)
@@ -211,15 +211,17 @@ void test_pop(void)
 		input = 4,
 		output = 0;
 
-	vector a = append(init_vector(sizeof(int), 1), &input);
+	vector result = append(init_vector(sizeof(int), 1), &input);
 
-	assert(a.length == 1);
-	assert(*(int*)index(a, 0) == 4);
+	assert(result.length == 1);
+	assert(*(int*)index(result, 0) == 4);
 
-	a = pop(a, &output);
+	result = pop(result, &output);
 
-	assert(a.length == 0);
+	assert(result.length == 0);
 	assert(output == 4);
+
+	free_vector(result);
 }
 
 int main()

@@ -90,6 +90,8 @@ void test_libadt_lptr_reallocarray(void)
 	lptr = libadt_lptr_reallocarray(lptr, SSIZE_MAX);
 	assert(allocated(lptr));
 	assert(lptr.length == 8);
+
+	libadt_lptr_free(lptr);
 }
 
 void test_libadt_lptr_free(void)

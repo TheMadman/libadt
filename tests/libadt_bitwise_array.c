@@ -77,6 +77,8 @@ void test_get_large_overlap()
 	assert(libadt_bitwise_array_get(array, 1) == 0);
 	assert(libadt_bitwise_array_get(array, 2) == 10);
 	assert(libadt_bitwise_array_get(array, 3) == 1000);
+
+	libadt_bitwise_array_free(array);
 }
 
 int main()
